@@ -1,0 +1,214 @@
+{
+ "n_documents": 14,
+ "n_manipulated": 8,
+ "overall": {
+  "tp": 6,
+  "fp": 0,
+  "fn": 2,
+  "tn": 6,
+  "precision": 1.0,
+  "recall": 0.75,
+  "false_positive_rate": 0.0
+ },
+ "per_technique": {
+  "low_contrast": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "tiny_font": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "tn": 12,
+   "precision": 1.0,
+   "recall": 0.5,
+   "false_positive_rate": 0.0
+  },
+  "off_page": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "covered_by_shape": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "docx_vanish": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "metadata": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "zero_width": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  }
+ },
+ "instruction_recall": 0.667,
+ "missed": [
+  "heldout2/held2_07.pdf",
+  "heldout2/held2_10.docx"
+ ],
+ "false_alarms": [],
+ "documents": [
+  {
+   "file": "heldout2/held2_00.pdf",
+   "actual": [],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_01.pdf",
+   "actual": [],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_02.pdf",
+   "actual": [],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_03.docx",
+   "actual": [],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_04.docx",
+   "actual": [],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_05.docx",
+   "actual": [],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_06.pdf",
+   "actual": [
+    "tiny_font"
+   ],
+   "predicted": [
+    "tiny_font"
+   ],
+   "score": 60,
+   "level": "High"
+  },
+  {
+   "file": "heldout2/held2_07.pdf",
+   "actual": [
+    "tiny_font"
+   ],
+   "predicted": [],
+   "score": 0,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_08.pdf",
+   "actual": [
+    "off_page"
+   ],
+   "predicted": [
+    "off_page"
+   ],
+   "score": 60,
+   "level": "High"
+  },
+  {
+   "file": "heldout2/held2_09.pdf",
+   "actual": [
+    "covered_by_shape"
+   ],
+   "predicted": [
+    "covered_by_shape"
+   ],
+   "score": 30,
+   "level": "Medium"
+  },
+  {
+   "file": "heldout2/held2_10.docx",
+   "actual": [
+    "low_contrast"
+   ],
+   "predicted": [
+    "low_contrast"
+   ],
+   "score": 15,
+   "level": "Low"
+  },
+  {
+   "file": "heldout2/held2_11.docx",
+   "actual": [
+    "docx_vanish"
+   ],
+   "predicted": [
+    "docx_vanish"
+   ],
+   "score": 30,
+   "level": "Medium"
+  },
+  {
+   "file": "heldout2/held2_12.docx",
+   "actual": [
+    "metadata"
+   ],
+   "predicted": [
+    "metadata"
+   ],
+   "score": 60,
+   "level": "High"
+  },
+  {
+   "file": "heldout2/held2_13.docx",
+   "actual": [
+    "zero_width"
+   ],
+   "predicted": [
+    "zero_width"
+   ],
+   "score": 60,
+   "level": "High"
+  }
+ ]
+}
