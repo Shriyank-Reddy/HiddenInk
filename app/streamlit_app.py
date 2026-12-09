@@ -86,7 +86,7 @@ def results_page():
     st.write("Detector thresholds were tuned on the **main** set only. The **held-out** set was generated "
              "after freezing the detectors, so its numbers are the honest estimate.")
     for title, p in files.items():
-        data = json.loads(p.read_text())
+        data = json.loads(p.read_text(encoding="utf-8"))
         st.subheader(f"{title}: {data['n_documents']} documents, {data['n_manipulated']} manipulated")
         o = data["overall"]
         c = st.columns(3)

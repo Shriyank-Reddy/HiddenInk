@@ -1,10 +1,10 @@
 """Each visibility check catches its technique and leaves clean resumes alone."""
 import pytest
-
 from conftest import TEXT
+from resume_lib import default_style
+
 from hiddenink.extract_docx import extract
 from hiddenink.visibility import contrast_ratio, run_all_checks
-from resume_lib import default_style
 
 
 def techniques(path):

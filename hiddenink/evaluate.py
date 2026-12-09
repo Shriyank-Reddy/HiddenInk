@@ -35,7 +35,7 @@ def _confusion(pairs):
 
 
 def evaluate(labels_path, data_root=ROOT / "data") -> dict:
-    labels = json.loads(Path(labels_path).read_text())
+    labels = json.loads(Path(labels_path).read_text(encoding="utf-8"))
     rows = []
     for lab in labels:
         result = scan(data_root / lab["file"])
@@ -69,7 +69,7 @@ def evaluate(labels_path, data_root=ROOT / "data") -> dict:
 def main(which):
     labels_rel, out_rel = SETS[which]
     summary = evaluate(ROOT / labels_rel)
-    (ROOT / out_rel).write_text(json.dumps(summary, indent=1))
+    (ROOT / out_rel).write_text(json.dumps(summary, indent=1), encoding="utf-8")
     o = summary["overall"]
     print(f"[{which}] docs={summary['n_documents']} precision={o['precision']} recall={o['recall']} "
           f"FPR={o['false_positive_rate']}  missed={len(summary['missed'])} false_alarms={len(summary['false_alarms'])}")
