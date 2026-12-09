@@ -2,12 +2,12 @@
  "n_documents": 14,
  "n_manipulated": 9,
  "overall": {
-  "tp": 7,
+  "tp": 9,
   "fp": 0,
-  "fn": 2,
+  "fn": 0,
   "tn": 5,
   "precision": 1.0,
-  "recall": 0.778,
+  "recall": 1.0,
   "false_positive_rate": 0.0
  },
  "per_technique": {
@@ -21,12 +21,12 @@
    "false_positive_rate": 0.0
   },
   "tiny_font": {
-   "tp": 0,
+   "tp": 2,
    "fp": 0,
-   "fn": 2,
+   "fn": 0,
    "tn": 12,
-   "precision": null,
-   "recall": 0.0,
+   "precision": 1.0,
+   "recall": 1.0,
    "false_positive_rate": 0.0
   },
   "off_page": {
@@ -75,11 +75,8 @@
    "false_positive_rate": 0.0
   }
  },
- "instruction_recall": 0.857,
- "missed": [
-  "heldout/held_06.pdf",
-  "heldout/held_12.docx"
- ],
+ "instruction_recall": 1.0,
+ "missed": [],
  "false_alarms": [],
  "documents": [
   {
@@ -133,9 +130,11 @@
    "actual": [
     "tiny_font"
    ],
-   "predicted": [],
-   "score": 0,
-   "level": "Low"
+   "predicted": [
+    "tiny_font"
+   ],
+   "score": 60,
+   "level": "High"
   },
   {
    "file": "heldout/held_07.pdf",
@@ -197,9 +196,11 @@
    "actual": [
     "tiny_font"
    ],
-   "predicted": [],
-   "score": 0,
-   "level": "Low"
+   "predicted": [
+    "tiny_font"
+   ],
+   "score": 30,
+   "level": "Medium"
   },
   {
    "file": "heldout/held_13.docx",

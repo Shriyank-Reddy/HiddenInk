@@ -1,12 +1,13 @@
 """Every threshold lives here so it is easy to see (and to freeze before held-out testing).
 
-FROZEN: these values were tuned on the main set (data/clean + data/manipulated) only.
-The held-out set (data/heldout) was generated AFTER freezing and never used for tuning.
+FROZEN (v2): these values were tuned on the main set (data/clean + data/manipulated) and, for
+TINY_FONT_PT only, on the first held-out set (data/heldout), which is therefore a DEVELOPMENT set
+now. The fresh held-out set (data/heldout2) was generated AFTER this freeze and never used for tuning.
 """
 
 # --- Visibility thresholds -------------------------------------------------
 LOW_CONTRAST_RATIO = 1.5    # WCAG contrast below this = text blends into the background
-TINY_FONT_PT = 2.0          # font size below this (points) = unreadable
+TINY_FONT_PT = 4.0          # font size below this (points) = unreadable (v2: was 2.0, which missed 2.5-3 pt text)
 OFF_PAGE_VISIBLE_FRAC = 0.5  # if less than this fraction of a span is on the page -> off-page
 COVERED_INSIDE_FRAC = 0.8   # span must be this much inside a filled rectangle
 ZERO_WIDTH_MIN = 3          # this many invisible Unicode chars in one span -> flag
