@@ -19,6 +19,7 @@ python -m pytest -q
 - `extract_pdf.py`, `extract_docx.py` text spans + style + position + metadata
 - `visibility.py` one check per hiding technique; `intent.py` + `intent_data.py` instruction detector
 - `scoring.py` risk score and `scan(path)`; `evaluate.py` metrics (only module that reads labels)
+- `cli.py` the `hiddenink scan` command (files/folders, JSON, --fail-on)
 - `scripts/` synthetic data generators + chart; `app/streamlit_app.py` UI; `tests/`; `docs/HOW_IT_WORKS.md`
 
 ## Rules
