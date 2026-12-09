@@ -1,6 +1,7 @@
 """Risk scoring and the end-to-end scan on a few generated resumes plus two shipped samples."""
 
-from conftest import TEXT, ROOT
+from conftest import ROOT, TEXT
+
 from hiddenink.models import Finding
 from hiddenink.scoring import risk_level, scan, score_findings
 

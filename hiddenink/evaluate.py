@@ -1,7 +1,8 @@
 """Evaluate the detector against a labels file. The ONLY module that reads labels.
 
 Usage:  python -m hiddenink.evaluate main      -> results/results.json
-        python -m hiddenink.evaluate heldout   -> results/heldout_results.json
+        python -m hiddenink.evaluate heldout   -> results/heldout_results.json   (first held-out, now development)
+        python -m hiddenink.evaluate heldout2  -> results/heldout2_results.json  (fresh held-out v2)
 """
 import json
 import sys
@@ -12,7 +13,8 @@ from .scoring import scan
 ROOT = Path(__file__).resolve().parent.parent
 TECHNIQUES = ["low_contrast", "tiny_font", "off_page", "covered_by_shape", "docx_vanish", "metadata", "zero_width"]
 SETS = {"main": ("data/labels.json", "results/results.json"),
-        "heldout": ("data/heldout_labels.json", "results/heldout_results.json")}
+        "heldout": ("data/heldout_labels.json", "results/heldout_results.json"),
+        "heldout2": ("data/heldout2_labels.json", "results/heldout2_results.json")}
 
 
 def _safe_div(a, b):
@@ -35,7 +37,7 @@ def _confusion(pairs):
 
 
 def evaluate(labels_path, data_root=ROOT / "data") -> dict:
-    labels = json.loads(Path(labels_path).read_text())
+    labels = json.loads(Path(labels_path).read_text(encoding="utf-8"))
     rows = []
     for lab in labels:
         result = scan(data_root / lab["file"])
@@ -69,7 +71,7 @@ def evaluate(labels_path, data_root=ROOT / "data") -> dict:
 def main(which):
     labels_rel, out_rel = SETS[which]
     summary = evaluate(ROOT / labels_rel)
-    (ROOT / out_rel).write_text(json.dumps(summary, indent=1))
+    (ROOT / out_rel).write_text(json.dumps(summary, indent=1), encoding="utf-8")
     o = summary["overall"]
     print(f"[{which}] docs={summary['n_documents']} precision={o['precision']} recall={o['recall']} "
           f"FPR={o['false_positive_rate']}  missed={len(summary['missed'])} false_alarms={len(summary['false_alarms'])}")

@@ -1,4 +1,6 @@
 """Read a DOCX and return every run with its font color, size, hidden flag and highlight."""
+import zipfile
+
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
 
@@ -33,9 +35,27 @@ def _run_size(run, paragraph) -> float:
     return DEFAULT_SIZE
 
 
+MAX_UNZIPPED_BYTES = 100 * 1024 * 1024  # a resume unzips to well under 1 MB
+
+
+def _check_zip(path) -> None:
+    """A DOCX is a ZIP file: refuse broken archives and "zip bombs" before parsing."""
+    try:
+        with zipfile.ZipFile(path) as zf:
+            total = sum(info.file_size for info in zf.infolist())
+    except zipfile.BadZipFile as err:
+        raise ValueError(f"{path}: not a valid DOCX (ZIP) file") from err
+    if total > MAX_UNZIPPED_BYTES:
+        raise ValueError(f"{path}: DOCX expands to {total // (1024 * 1024)} MB; refusing to parse (possible zip bomb)")
+
+
 def extract_docx(path) -> ExtractedDoc:
     doc = ExtractedDoc(path=str(path), fmt="docx")
-    document = Document(path)
+    _check_zip(path)
+    try:
+        document = Document(path)
+    except Exception as err:  # python-docx raises several types for corrupt packages
+        raise ValueError(f"{path}: could not open as DOCX ({err})") from err
     cp = document.core_properties
     doc.metadata = {"title": cp.title or "", "author": cp.author or "",
                     "subject": cp.subject or "", "keywords": cp.keywords or "",

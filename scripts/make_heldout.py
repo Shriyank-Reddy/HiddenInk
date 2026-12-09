@@ -90,7 +90,7 @@ def main():
         (make_pdf if fmt == "pdf" else make_docx)(out / name, person, style, extras, meta)
         labels.append({"file": f"heldout/{name}", "format": fmt, "manipulated": bool(techs),
                        "techniques": techs, "kind": kind, "injected_text": text})
-    (DATA / "heldout_labels.json").write_text(json.dumps(labels, indent=1))
+    (DATA / "heldout_labels.json").write_text(json.dumps(labels, indent=1), encoding="utf-8")
     print(f"wrote {len(labels)} held-out resumes")
 
 

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -22,8 +23,8 @@ def bars(ax, labels, main_vals, held_vals, title):
 
 
 def main():
-    main_r = json.loads((R / "results.json").read_text())
-    held_r = json.loads((R / "heldout_results.json").read_text())
+    main_r = json.loads((R / "results.json").read_text(encoding="utf-8"))
+    held_r = json.loads((R / "heldout_results.json").read_text(encoding="utf-8"))
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.5), gridspec_kw={"width_ratios": [1, 2]})
     keys = ["precision", "recall", "false_positive_rate"]
     bars(a1, ["Precision", "Recall", "False pos. rate"],
@@ -31,8 +32,8 @@ def main():
     techs = [t for t in main_r["per_technique"] if t in held_r["per_technique"]]
     bars(a2, techs, [main_r["per_technique"][t]["recall"] or 0 for t in techs],
          [held_r["per_technique"][t]["recall"] or 0 for t in techs], "Recall per technique")
-    h, l = a1.get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=2, frameon=False)
+    h, lbl = a1.get_legend_handles_labels()
+    fig.legend(h, lbl, loc="upper center", ncol=2, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(R / "comparison.png", dpi=130)
     print("saved", R / "comparison.png")

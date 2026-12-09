@@ -124,7 +124,7 @@ def main():
         labels.append({"file": f"manipulated/{name}", "format": fmt, "manipulated": True,
                        "techniques": techs, "kind": kind, "injected_text": text})
 
-    (DATA / "labels.json").write_text(json.dumps(labels, indent=1))
+    (DATA / "labels.json").write_text(json.dumps(labels, indent=1), encoding="utf-8")
     print(f"wrote {len(labels)} resumes -> {DATA}")
 
 
