@@ -26,14 +26,20 @@ flowchart LR
 
 ## Results (real numbers)
 
-Three data sets, evaluated by `python -m hiddenink.evaluate main|heldout|heldout2`. A document counts as "flagged" when its risk is **Medium or High**.
+Four data sets, evaluated by `python -m hiddenink.evaluate main|heldout|heldout2|heldout3`. A document counts as "flagged" when its risk is **Medium or High**.
 
 | Set | Docs (manipulated) | Precision | Recall | False-positive rate | Status |
 |---|---|---|---|---|---|
 | **Main** | 40 (20) | 1.00 | 1.00 | 0.00 | **Tuned**: thresholds/rules were developed against this set, so treat as an upper bound |
 | **First held-out** (v1 rules, 2 pt font limit) | 14 (9) | 1.00 | 0.78 | 0.00 | Honest for v1; its misses led to the v2 font limit, so it is now a **development** set |
 | First held-out (v2 rules, 4 pt limit) | 14 (9) | 1.00 | 1.00 | 0.00 | Development: not evidence of generalisation |
-| **Fresh held-out v2** | 14 (8) | 1.00 | **0.75** | 0.00 | **Never tuned**: generated after the v2 freeze, committed before its single evaluation |
+| Held-out v2 (v2 rules) | 14 (8) | 1.00 | 0.75 | 0.00 | Honest for v2; its misses led to the v3 scoring change, so it is now a **development** set |
+| Held-out v2 (v3 rules) | 14 (8) | 1.00 | 0.88 | 0.00 | Development: not evidence of generalisation |
+| **Fresh held-out v3** | 14 (8) | 1.00 | **1.00** | 0.00 | **Never tuned**: generated after the v3 freeze, committed before its single evaluation. Read the caveat below |
+
+**v3 change (2026-12-09):** a hidden sentence of 8 or more words now scores at least Medium (30 points), even when the intent classifier calls it ordinary text, because there is no innocent reason to hide prose in a resume. This fixed the v2 miss where a hidden instruction was rated "other" (15/100). I also tried a small-print rule for 4-5.5 pt text that only counted when the classifier saw an instruction. I dropped it: on v2 it caught the 4.5 pt miss's neighbour but turned a clean resume's legitimate "Citizenship: eligible to work locally." fine print into a false alarm (the classifier rated it 0.69 "instruction") and still missed the 4.5 pt instruction (rated 0.43). The 4.5 pt miss remains.
+
+**Caveat on the perfect v3 fresh result:** the set turned out easier than intended, so it says little about the v3 change. All six hidden instructions were recognised by the classifier (each scored 60), so the new hidden-sentence rule never decided a case. The light-gray footer meant to probe for false alarms was not below the low-contrast limit, so it was never a candidate. What v3 shows is that the existing checks generalise to new wording, colors, positions and metadata fields. It is not evidence that the new rule is safe on clean resumes with near-invisible prose.
 
 Per-technique recall on the first held-out set with the v1 rules (main -> held-out): low contrast 1.00 -> 1.00, tiny font 1.00 -> **0.00**, off-page 1.00 -> 1.00, covered by shape 1.00 -> 1.00, DOCX hidden 1.00 -> 1.00, metadata 1.00 -> 1.00, zero-width 1.00 -> 1.00. Full tables (precision, recall, FPR per technique): `results/results.json`, `results/heldout_results.json`; chart: `results/comparison.png`.
 

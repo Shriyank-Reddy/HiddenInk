@@ -9,7 +9,8 @@
 pip install -r requirements.txt
 python scripts/make_resumes.py && python -m hiddenink.evaluate main
 python scripts/make_heldout.py && python -m hiddenink.evaluate heldout      # first held-out (development since v2)
-python scripts/make_heldout_v2.py && python -m hiddenink.evaluate heldout2 # fresh held-out v2
+python scripts/make_heldout_v2.py && python -m hiddenink.evaluate heldout2 # held-out v2 (development since v3)
+python scripts/make_heldout_v3.py && python -m hiddenink.evaluate heldout3 # fresh held-out v3
 python scripts/make_chart.py
 streamlit run app/streamlit_app.py
 python -m pytest -q
