@@ -79,12 +79,17 @@ def scanner_page():
 def results_page():
     st.title("Evaluation results")
     files = {"Main set (tuned)": ROOT / "results/results.json",
-             "Held-out set (never tuned)": ROOT / "results/heldout_results.json"}
-    if not all(p.exists() for p in files.values()):
-        st.warning("Run `python -m hiddenink.evaluate main` and `... heldout` first.")
+             "First held-out (now development)": ROOT / "results/heldout_results.json",
+             "Held-out v2 (now development)": ROOT / "results/heldout2_results.json",
+             "Fresh held-out v3 (never tuned)": ROOT / "results/heldout3_results.json"}
+    files = {t: p for t, p in files.items() if p.exists()}
+    if not files:
+        st.warning("Run `python -m hiddenink.evaluate main` (and `heldout`, `heldout2`, `heldout3`) first.")
         return
-    st.write("Detector thresholds were tuned on the **main** set only. The **held-out** set was generated "
-             "after freezing the detectors, so its numbers are the honest estimate.")
+    st.write("Thresholds were tuned on the **main** set. Each held-out set was generated after a freeze; once its "
+             "misses were studied to change the rules, it became a **development** set. Only the **fresh held-out "
+             "v3** set was never used for tuning. Note: v3 turned out easy (see the README), so it says little "
+             "about the newest scoring rule. All sets are small.")
     for title, p in files.items():
         data = json.loads(p.read_text(encoding="utf-8"))
         st.subheader(f"{title}: {data['n_documents']} documents, {data['n_manipulated']} manipulated")
@@ -98,7 +103,7 @@ def results_page():
             st.caption("Missed: " + ", ".join(data["missed"]))
     chart = ROOT / "results/comparison.png"
     if chart.exists():
-        st.image(str(chart), caption="Main vs. held-out")
+        st.image(str(chart), caption="Main vs. first held-out set (chart predates v2 and v3)")
 
 
 def about_page():
