@@ -4,6 +4,8 @@
 
 **Detects hidden prompt injections in PDF/DOCX resumes that try to manipulate AI hiring screeners, explains each finding, and gives a Low / Medium / High risk score.**
 
+> Part of a small AI-security portfolio: [ToolGuard](https://github.com/Shriyank-Reddy/ToolGuard) (agent tool poisoning) · [PoisonWell](https://github.com/Shriyank-Reddy/PoisonWell) (RAG poisoning) · [AgentBlackBox](https://github.com/Shriyank-Reddy/AgentBlackBox) (agent audit trail) · [Netrix](https://github.com/Shriyank-Reddy/Netrix) (personal-data discovery).
+
 > Defensive tool: built to help recruiters see what an AI would see. It is not a guide for hiding text. All data is fully synthetic.
 > Built with AI assistance (Claude Code); I reviewed and am studying the code (see `docs/HOW_IT_WORKS.md`).
 
