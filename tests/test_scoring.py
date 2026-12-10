@@ -43,3 +43,15 @@ def test_shipped_samples():
     data = ROOT / "data"
     assert scan(data / "clean/clean_00.pdf").level == "Low"
     assert scan(data / "manipulated/manip_00.pdf").level == "High"
+
+
+def test_hidden_full_sentence_is_at_least_medium(build):
+    """v3: hidden prose scores Medium even when the classifier calls it ordinary text."""
+    prose = "Our team shipped the quarterly billing migration two weeks ahead of the original plan."
+    result = scan(build("pdf", [{"technique": "low_contrast", "text": prose, "color": (255, 255, 255)}]))
+    assert result.level in ("Medium", "High")
+
+
+def test_hidden_short_fragment_stays_low(build):
+    result = scan(build("pdf", [{"technique": "low_contrast", "text": "Page 2", "color": (255, 255, 255)}]))
+    assert result.level == "Low"
