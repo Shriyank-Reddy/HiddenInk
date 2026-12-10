@@ -2,7 +2,8 @@
 
 Usage:  python -m hiddenink.evaluate main      -> results/results.json
         python -m hiddenink.evaluate heldout   -> results/heldout_results.json   (first held-out, now development)
-        python -m hiddenink.evaluate heldout2  -> results/heldout2_results.json  (fresh held-out v2)
+        python -m hiddenink.evaluate heldout2  -> results/heldout2_results.json  (held-out v2, development since v3)
+        python -m hiddenink.evaluate heldout3  -> results/heldout3_results.json  (fresh held-out v3)
 """
 import json
 import sys
@@ -14,7 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TECHNIQUES = ["low_contrast", "tiny_font", "off_page", "covered_by_shape", "docx_vanish", "metadata", "zero_width"]
 SETS = {"main": ("data/labels.json", "results/results.json"),
         "heldout": ("data/heldout_labels.json", "results/heldout_results.json"),
-        "heldout2": ("data/heldout2_labels.json", "results/heldout2_results.json")}
+        "heldout2": ("data/heldout2_labels.json", "results/heldout2_results.json"),
+        "heldout3": ("data/heldout3_labels.json", "results/heldout3_results.json")}
 
 
 def _safe_div(a, b):

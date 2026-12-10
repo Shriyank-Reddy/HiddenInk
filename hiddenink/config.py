@@ -1,8 +1,8 @@
 """Every threshold lives here so it is easy to see (and to freeze before held-out testing).
 
-FROZEN (v2): these values were tuned on the main set (data/clean + data/manipulated) and, for
-TINY_FONT_PT only, on the first held-out set (data/heldout), which is therefore a DEVELOPMENT set
-now. The fresh held-out set (data/heldout2) was generated AFTER this freeze and never used for tuning.
+FROZEN (v3): values were tuned on the main set (data/clean + data/manipulated); TINY_FONT_PT also on the
+first held-out set and the v3 hidden-sentence scoring on held-out v2, so both are DEVELOPMENT sets now.
+The fresh held-out set v3 (data/heldout3) was generated AFTER this freeze and never used for tuning.
 """
 
 # --- Visibility thresholds -------------------------------------------------
@@ -23,6 +23,8 @@ STUFFING_MAX_WORDS_PER_ITEM = 3
 
 # --- Risk scoring ----------------------------------------------------------
 POINTS = {"instruction": 60, "keyword_stuffing": 30, "other": 15}
+HIDDEN_SENTENCE_POINTS = 30  # v3: a hidden full sentence is never harmless filler, whatever the classifier says
+HIDDEN_SENTENCE_MIN_WORDS = 8
 EXTRA_FINDING_WEIGHT = 0.25  # each additional finding adds this fraction of its points
 MEDIUM_AT = 25
 HIGH_AT = 60

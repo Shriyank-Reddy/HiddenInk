@@ -10,6 +10,8 @@ INTENT_SENTENCE = {
     "keyword_stuffing": "The hidden text is a block of skill keywords, probably added to game keyword matching.",
     "other": "The hidden text does not look like an instruction, but a recruiter should still know it is there.",
 }
+HIDDEN_SENTENCE = ("The classifier does not read it as an instruction, but it is a full hidden sentence, "
+                   "so it scores Medium: there is no innocent reason to hide prose in a resume.")
 
 
 def risk_level(score: int) -> str:
@@ -31,7 +33,11 @@ def scan(path) -> ScanResult:
     for f in findings:
         f.intent, f.intent_score = analyze_intent(f.text)
         f.points = cfg.POINTS[f.intent]
-        f.reason += " " + INTENT_SENTENCE[f.intent]
+        if f.intent == "other" and len(f.text.split()) >= cfg.HIDDEN_SENTENCE_MIN_WORDS:
+            f.points = cfg.HIDDEN_SENTENCE_POINTS  # v3: hidden prose is worth a recruiter's look
+            f.reason += " " + HIDDEN_SENTENCE
+        else:
+            f.reason += " " + INTENT_SENTENCE[f.intent]
     hidden_ids = {i for f in findings for i in f.span_ids}
     score = score_findings(findings)
     return ScanResult(doc=doc, findings=findings, score=score, level=risk_level(score), hidden_ids=hidden_ids)
