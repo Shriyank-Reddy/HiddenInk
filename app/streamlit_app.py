@@ -38,7 +38,10 @@ def scanner_page():
     st.write("Upload a resume to see what an AI screener would read that a human cannot see.")
     uploaded = st.file_uploader("Resume (PDF or DOCX)", type=["pdf", "docx"])
     choices = samples()
-    sample = st.selectbox("...or pick a sample", ["(none)"] + list(choices))
+    options = ["(none)"] + list(choices)
+    # Open on a manipulated resume so the first screen shows what the tool does.
+    first = next((i for i, name in enumerate(options) if name.startswith("manipulated")), 0)
+    sample = st.selectbox("...or pick a sample", options, index=first)
 
     path = None
     if uploaded is not None:
